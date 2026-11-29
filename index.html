@@ -229,7 +229,7 @@ a.btn{text-decoration:none}
 
     <section class="content pg" id="pg-ea" hidden>
       <h2>Download EA &amp; Indikator</h2>
-      <p>Unduh file EA untuk dipasang di MT4 Anda. Tersedia setelah sewa disetujui admin.</p>
+      <p>Unduh file EA untuk dipasang di MT5 Anda. Tersedia setelah sewa disetujui admin.</p>
       <div class="tw"><table><thead><tr><th>File</th><th>Ukuran</th><th>Tanggal</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="tb-ea"></tbody></table><div class="empty" id="e-ea">Belum ada file EA.</div></div>
       <div class="msg e" id="m-ea" role="status"></div>
     </section>
@@ -279,16 +279,42 @@ a.btn{text-decoration:none}
       <p style="text-align:center">Pilih layanan yang Anda butuhkan.</p>
       <div class="grid">
         <button type="button" class="stat" data-go="sewa" style="text-align:left;cursor:pointer;width:100%"><small>Layanan</small><strong class="sm">Sewa EA</strong><em>Ajukan sewa EA</em></button>
+        <button type="button" class="stat" data-go="perm" style="text-align:left;cursor:pointer;width:100%"><small>Layanan</small><strong class="sm">Licence EA Permanen</strong><em>Beli sekali bayar</em></button>
         <button type="button" class="stat" data-go="status" style="text-align:left;cursor:pointer;width:100%"><small>Pesanan</small><strong class="sm">Status pesanan</strong><em>Pantau pesanan Anda</em></button>
         <button type="button" class="stat" data-go="ea" style="text-align:left;cursor:pointer;width:100%"><small>File</small><strong class="sm">Download</strong><em>EA dan indikator</em></button>
       </div>
+    </section>
+
+    <section class="content pg" id="pg-perm" hidden>
+      <h2>Beli licence EA Permanen</h2>
+      <p>Bayar satu kali tanpa perpanjangan bulanan. Isi data akun trading Anda untuk mengajukan pembelian, setelah itu Anda diarahkan ke pembayaran.</p>
+      <div class="card terms" style="margin-bottom:18px">
+        <div class="tt">Ketentuan dan Syarat Licence EA Keramat Permanen</div>
+        <ol>
+          <li>Pastikan akun trade sudah terdaftar di web dan pembayaran licence sudah dilunasi.</li>
+          <li>Maksimal start balance dalam satu akun <b>50.000 cent / 500 USD</b>. Jika lebih, wajib membuat akun baru, mendaftarkannya lagi ke web, dan membayar licencenya (ternak akun).</li>
+        </ol>
+        <div class="note">Harga licence permanen: <b>Rp 5.000.000</b>. Akun trade yang sudah terdaftar dan ingin beralih ke licence permanen tetap wajib mengisi pengajuan ini lagi.</div>
+      </div>
+      <form class="card" id="f-perm" novalidate>
+        <label class="l" for="p-akun">No akun trade</label>
+        <div class="field"><input id="p-akun" inputmode="numeric" placeholder="Contoh: 12345678"></div>
+        <label class="l" for="p-nama">Nama lengkap</label>
+        <div class="field"><input id="p-nama" autocomplete="name" placeholder="Sesuai identitas"></div>
+        <label class="l" for="p-wa">No WhatsApp</label>
+        <div class="field"><input id="p-wa" inputmode="tel" placeholder="Contoh: 081234567890"></div>
+        <label class="l" for="p-spon">ID sponsor</label>
+        <div class="field"><input id="p-spon" placeholder="Contoh: CGC123456 (kosongkan jika tidak ada)"></div>
+        <div class="msg" id="m-perm" role="status"></div>
+        <button class="btn pri" type="submit" style="margin-top:10px">Lanjut ke pembayaran</button>
+      </form>
     </section>
 
     <section class="content pg" id="pg-mm" hidden>
       <h2>Money management</h2>
       <p>Cara mengatur risiko dalam menggunakan EA KERAMAT.</p>
       <div class="card terms" style="max-width:none">
-        <p>Untuk meminimalisir kerugian dalam menjalankan aktivitas trading menggunakan EA KERAMAT ini, kami selaku tim development menyarankan ke semua client agar menerapkan money management berikut:</p>
+        <p>Untuk meminimalisir kerugian dalam menjalankan aktivitas trading menggunakan EA KERAMAT ini, kami selaku tim development memberikan gambaran money management sebagai berikut:</p>
         <ol>
           <li><b>Hitung risiko per hari.</b> Tentukan dulu risiko per trade yang siap Anda tanggung per hari, caranya total balance dibagi 22 hari.</li>
           <li><b>Pecah risiko per hari ke beberapa pair.</b> Setelah angka risiko per hari diketahui, bagi lagi risiko tersebut ke minimal 2 pair yang punya korelasi positif 75-85%.
@@ -298,7 +324,7 @@ a.btn{text-decoration:none}
             </ul>
           </li>
         </ol>
-        <div class="note">Contoh: balance 500 USD dibagi 22 hari = sekitar 22,7 USD risiko per hari. Jika dibagi ke 4 pair forex, risiko per pair sekitar 5,7 USD.setelah itu bagi ke rata rata range SL harian untuk mendapatkan lot ideal.Good luck</div>
+        <div class="note">Contoh: balance 500 USD dibagi 22 hari = sekitar 22,7 USD risiko per hari. Jika dibagi ke 4 pair forex, risiko per pair sekitar 5,7 USD.</div>
       </div>
     </section>
 
@@ -462,7 +488,7 @@ $("rp-go").onclick=function(){
 };
 /* Sidebar: bab + sub bab */
 var chev='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
-var cm='<button type="button" class="item" data-pg="dash">Dasbor</button><button type="button" class="item" data-pg="wallet">Dompet digital</button><div class="grp open"><button type="button" aria-expanded="true"><span>Sewa alat</span>'+chev+'</button><div class="subs"><button type="button" class="item" data-pg="sewa">Sewa EA &amp; Indikator</button><button type="button" class="item" data-pg="mm">Money management</button></div></div><button type="button" class="item" data-pg="status">Status pesanan</button><button type="button" class="item" data-pg="hist">History transaksi</button><button type="button" class="item" data-pg="ea">Download EA &amp; Indikator</button><button type="button" class="item" data-pg="wa">Chat admin</button><div style="height:10px"></div>';
+var cm='<button type="button" class="item" data-pg="dash">Dasbor</button><button type="button" class="item" data-pg="wallet">Dompet digital</button><div class="grp open"><button type="button" aria-expanded="true"><span>Sewa alat</span>'+chev+'</button><div class="subs"><button type="button" class="item" data-pg="sewa">Sewa EA &amp; Indikator</button><button type="button" class="item" data-pg="perm">Beli licence EA Permanen</button><button type="button" class="item" data-pg="mm">Money management</button></div></div><button type="button" class="item" data-pg="status">Status pesanan</button><button type="button" class="item" data-pg="hist">History transaksi</button><button type="button" class="item" data-pg="ea">Download EA &amp; Indikator</button><button type="button" class="item" data-pg="wa">Chat admin</button><div style="height:10px"></div>';
 var am='<button type="button" class="item" data-pg="order">Notifikasi pesanan</button><button type="button" class="item" data-pg="wd">Penarikan dompet</button><button type="button" class="item" data-pg="ctrl">Control EA</button><button type="button" class="item" data-pg="upea">Unggah EA &amp; Indikator</button>';
 $("nav").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
@@ -484,7 +510,7 @@ function fmtD(t){return new Date(t).toLocaleString("id-ID",{day:"2-digit",month:
 function rp(n){return "Rp "+Number(n).toLocaleString("id-ID")}
 function cell(tr,txt){var td=document.createElement("td");td.textContent=txt;tr.appendChild(td)}
 function badge(tr,s){var td=document.createElement("td"),b=document.createElement("span");b.className="bd "+(s==="Disetujui"||s==="Dibayar"||s==="Masuk"?"ok":s==="Ditolak"?"no":"wait");b.textContent=s;td.appendChild(b);tr.appendChild(td)}
-function ordRow(t,tb){var tr=document.createElement("tr");cell(tr,fmtD(t.at));cell(tr,t.id);cell(tr,t.akun||"-");cell(tr,t.nama||"-");waCell(tr,t.wa);cell(tr,t.spon||"-");cell(tr,t.amount?rp(t.amount):"-");cell(tr,t.exp?dOnly(t.exp):"-");badge(tr,t.status);tb.appendChild(tr)}
+function ordRow(t,tb){var tr=document.createElement("tr");cell(tr,fmtD(t.at));cell(tr,t.id);cell(tr,t.akun||"-");cell(tr,t.nama||"-");waCell(tr,t.wa);cell(tr,t.spon||"-");cell(tr,t.amount?rp(t.amount)+(t.perm?" (Permanen)":""):"-");cell(tr,t.perm?"Permanen":(t.exp?dOnly(t.exp):"-"));badge(tr,t.status);tb.appendChild(tr)}
 function render(){
   var a=$("tb-status"),h=$("tb-hist");a.textContent="";h.textContent="";
   var ords=tx.filter(function(t){return t.type==="Sewa EA"});
@@ -499,7 +525,7 @@ $("cp").onclick=function(){
   setTimeout(function(){$("cp").textContent="Salin nomor"},1800);
 };
 $("d-file").onchange=function(){$("d-name").textContent=this.files[0]?this.files[0].name:"Pilih foto bukti TF"};
-var PACKS={EA:[{m:1,n:"1 bulan",p:400000,f:100000}]},wal={balance:0,earned:0},wlog=[];
+var PACKS={EA:[{m:1,n:"1 bulan",p:400000,f:100000}],PERM:[{m:0,n:"Permanen",p:5000000,f:1000000}]},wal={balance:0,earned:0},wlog=[];
 /* ID member (ID sponsor): dibuat sekali per akun, dipetakan di /idmap */
 function showMid(){var e=$("w-mid");if(e)e.textContent=U.mid||"-"}
 function ensureMid(){
@@ -515,23 +541,26 @@ function checkSpon(raw){
   return db("GET","/idmap/"+raw).then(function(u){return u?{ok:true,id:raw}:{ok:false,msg:"ID sponsor tidak ditemukan."}}).catch(function(){return {ok:false,msg:"Gagal memeriksa ID sponsor."}});
 }
 var draft=null;
-function sewaSubmit(form,p,type,idp,mid){
+function sewaSubmit(form,p,type,idp,mid,perm){
   var bad=false;
   [p+"-akun",p+"-nama"].forEach(function(i){var v=$(i).value.trim();var no=!v||(i===p+"-akun"&&!/^\d{5,}$/.test(v));$(i).classList.toggle("bad",no);if(no)bad=true});
   var wa=$(p+"-wa").value.replace(/\D/g,"");if(wa[0]==="0")wa="62"+wa.slice(1);var wbad=!/^\d{9,15}$/.test(wa);$(p+"-wa").classList.toggle("bad",wbad);
   if(bad||wbad){msg(mid,bad?"Lengkapi No akun trade (angka) dan Nama lengkap.":"Isi No WhatsApp yang valid, contoh 081234567890.",true);return}
   checkSpon($(p+"-spon").value).then(function(r){
     if(!r.ok){msg(mid,r.msg,true);return}
-    draft={type:type,idp:idp,akun:$(p+"-akun").value.trim(),nama:$(p+"-nama").value.trim(),wa:wa,spon:r.id};
+    draft={perm:!!perm,type:type,idp:idp,akun:$(p+"-akun").value.trim(),nama:$(p+"-nama").value.trim(),wa:wa,spon:r.id};
     form.reset();msg(mid,"");openBayar();
   });
 }
 $("f-sewa").onsubmit=function(e){e.preventDefault();sewaSubmit(this,"s","Sewa EA","EA","m-sewa")};
+$("f-perm").onsubmit=function(e){e.preventDefault();sewaSubmit(this,"p","Sewa EA","PM","m-perm",true)};
 /* Setelah form sewa diisi, member langsung diarahkan ke pembayaran */
-function packsOf(){return PACKS.EA}
+var PERM_EXP=4102444799000;/* 31 Des 2099 = permanen */
+function packsOf(){return draft&&draft.perm?PACKS.PERM:PACKS.EA}
 function openBayar(){
   var d=draft;if(!d)return;
-  $("b-sum").textContent="Sewa EA · akun "+d.akun+" · "+d.nama+" · WA "+d.wa+(d.spon?" · sponsor "+d.spon:"");
+  $("pg-dep").querySelector("h2").textContent=d.perm?"Bayar licence permanen":"Bayar sewa";
+  $("b-sum").textContent=(d.perm?"Licence EA Permanen":"Sewa EA")+" · akun "+d.akun+" · "+d.nama+" · WA "+d.wa+(d.spon?" · sponsor "+d.spon:"");
   var s=$("d-pkg");s.textContent="";packsOf().forEach(function(k,i){var o=mk("option",k.n+" \u2014 "+rp(k.p));o.value=i;s.appendChild(o)});
   payAmt();msg("m-dep","");show("dep");
 }
@@ -544,7 +573,7 @@ $("f-dep").onsubmit=function(e){
   if(f.size>5*1024*1024){msg("m-dep","Ukuran foto maksimal 5 MB.",true);return}
   var prod="EA",k=packsOf()[+$("d-pkg").value||0],form=this,did=newId(d.idp);
   shrink(f,function(url){
-    var t={id:did,at:Date.now(),type:d.type,status:"Menunggu",uid:U.uid,akun:d.akun,nama:d.nama,wa:d.wa,spon:d.spon,product:prod,pkg:k.n,months:k.m,amount:k.p,fee:k.f};
+    var t={id:did,at:Date.now(),type:d.type,status:"Menunggu",uid:U.uid,akun:d.akun,nama:d.nama,wa:d.wa,spon:d.spon,product:prod,pkg:k.n,months:k.m,amount:k.p,fee:k.f,perm:!!d.perm};
     tx.unshift(t);save(t);db("PUT","/proofs/"+did,url).catch(noop);draft=null;render();
     form.reset();$("d-name").textContent="Pilih foto bukti TF";$("d-amt").value="";msg("m-dep","");show("status");
   });
@@ -679,7 +708,7 @@ $("pclose").onclick=function(){$("dlg2").close()};
 /* SINKRON DENGAN EA SLAVE V2.87: web menulis /CONTROL/CLIENTS/{akun} dan /CONTROL/MASTER; EA slave mengirim balance ke /STATS/{akun} */
 function pushAll(){
   if(role!=="admin")return;
-  clients.forEach(function(k){if(!/^\d+$/.test(k.akun))return;db("PATCH","/CONTROL/CLIENTS/"+k.akun,{exp:k.exp,active:!!k.active,ea:!!k.ea}).catch(noop);db("PUT","/META/"+k.akun,{nama:k.nama,spon:k.spon,wa:k.wa||"",uid:k.uid||""}).catch(noop)});
+  clients.forEach(function(k){if(!/^\d+$/.test(k.akun))return;db("PATCH","/CONTROL/CLIENTS/"+k.akun,{exp:k.exp,active:!!k.active,ea:!!k.ea,perm:!!k.perm}).catch(noop);db("PUT","/META/"+k.akun,{nama:k.nama,spon:k.spon,wa:k.wa||"",uid:k.uid||""}).catch(noop)});
   db("PUT","/CONTROL/MASTER",{stop:!!master}).catch(noop);
 }
 function pullSlaves(){
@@ -688,7 +717,7 @@ function pullSlaves(){
   if($("dlg").open)return;
   Promise.all([db("GET","/META"),db("GET","/STATS"),db("GET","/CONTROL/CLIENTS"),db("GET","/tx"),db("GET","/CONTROL/MASTER")]).then(function(a){
     var me=a[0]||{},st=a[1]||{},ct=a[2]||{},all=[];
-    clients=Object.keys(me).map(function(ak){var m=me[ak],c=ct[ak]||{},s=st[ak]||{};return {akun:ak,nama:m.nama,spon:m.spon,wa:m.wa||"",uid:m.uid,exp:+c.exp||0,active:c.active!==false,ea:c.ea!==false,bal:+s.balance||0,eq:+s.equity||0,seen:(+s.last_update||0)*1000}});
+    clients=Object.keys(me).map(function(ak){var m=me[ak],c=ct[ak]||{},s=st[ak]||{};return {akun:ak,nama:m.nama,spon:m.spon,wa:m.wa||"",uid:m.uid,exp:+c.exp||0,perm:c.perm===true,active:c.active!==false,ea:c.ea!==false,bal:+s.balance||0,eq:+s.equity||0,seen:(+s.last_update||0)*1000}});
     Object.keys(a[3]||{}).forEach(function(u){Object.keys(a[3][u]).forEach(function(i){all.push(a[3][u][i])})});
     tx=all.sort(function(x,y){return y.at-x.at});master=!!(a[4]&&a[4].stop);render();renderAdmin();
   }).catch(noop);
@@ -708,7 +737,7 @@ function renderAdmin(){
     cell(tr,t.amount?rp(t.amount)+" ("+"EA"+" \u00b7 "+(t.pkg||"-")+")":"-");
     var bt=document.createElement("td");
     if(t.amount)bt.appendChild(abtn("Lihat bukti","",function(){db("GET","/proofs/"+t.id).then(function(u){$("pimg").src=(u&&u.indexOf("data:image/")===0)?u:"";$("dlg2").showModal()}).catch(noop)}));else bt.textContent="-";
-    tr.appendChild(bt);cell(tr,dOnly(projExp(t)));
+    tr.appendChild(bt);cell(tr,t.perm?"Permanen":dOnly(projExp(t)));
     tr.appendChild(tdOf(abtn("Approve pesanan","pri",function(){approveOrder(t)})));o.appendChild(tr);
   });
   $("e-order").hidden=ord.length>0;$("e-ctrl").hidden=clients.length>0;
@@ -716,7 +745,7 @@ function renderAdmin(){
   $("tot-bal").textContent=usd(clients.reduce(function(s,k){return s+(k.bal||0)},0));$("tot-cl").textContent=clients.length;
   clients.forEach(function(k){
     var tr=document.createElement("tr"),exp=k.exp<Date.now();
-    cell(tr,k.akun);cell(tr,k.nama);waCell(tr,k.wa);cell(tr,dOnly(k.exp));cell(tr,k.spon);cell(tr,usd(k.bal)+(k.seen?(Date.now()-k.seen<45000?" · online":" · offline"):""));
+    cell(tr,k.akun);cell(tr,k.nama);waCell(tr,k.wa);cell(tr,k.perm?"Permanen":dOnly(k.exp));cell(tr,k.spon);cell(tr,usd(k.bal)+(k.seen?(Date.now()-k.seen<45000?" · online":" · offline"):""));
     var st=!k.active?"Berhenti":exp?"Expired":"Aktif";
     tr.appendChild(tdOf(mk("span",st,"bd "+(st==="Aktif"?"ok":st==="Expired"?"wait":"no"))));
     var lab=mk("label",null,"sw"),inp=document.createElement("input");
@@ -724,7 +753,7 @@ function renderAdmin(){
     inp.setAttribute("aria-label","EA "+k.nama);inp.onchange=function(){k.ea=inp.checked;saveC();renderAdmin()};
     lab.appendChild(inp);lab.appendChild(mk("i"));tr.appendChild(tdOf(lab));
     var box=mk("div",null,"ca");
-    box.appendChild(abtn("Perpanjang","pri",function(){k.exp=Math.max(Date.now(),k.exp)+30*864e5;k.active=true;saveC();renderAdmin()}));
+    if(!k.perm)box.appendChild(abtn("Perpanjang","pri",function(){k.exp=Math.max(Date.now(),k.exp)+30*864e5;k.active=true;saveC();renderAdmin()}));
     box.appendChild(abtn("Edit client","",function(){editing=k;$("e-akun").value=k.akun;$("e-nama").value=k.nama;$("e-spon").value=k.spon;$("e-bal").value=k.bal||0;$("e-exp").value=new Date(k.exp).toISOString().slice(0,10);$("m-edit").textContent="";$("dlg").showModal()}));
     box.appendChild(abtn(k.active?"Stop sewa":"Aktifkan sewa",k.active?"dng":"",function(){k.active=!k.active;saveC();renderAdmin()}));
     tr.appendChild(tdOf(box));c.appendChild(tr);
@@ -738,20 +767,22 @@ function creditWallet(uid,amt,log){
 }
 function waCell(tr,wa){var td=document.createElement("td");if(wa){var lk=mk("a",wa);lk.href="https://wa.me/"+wa;lk.target="_blank";lk.rel="noopener";td.appendChild(lk)}else td.textContent="-";tr.appendChild(td)}
 function addMonths(ts,m){var d=new Date(ts),day=d.getDate();d.setMonth(d.getMonth()+m);if(d.getDate()<day)d.setDate(0);return d.getTime()}
-function projExp(t){var k=clients.filter(function(x){return x.akun===t.akun})[0];return addMonths(Math.max(Date.now(),k?k.exp:0),t.months||1)}
+function projExp(t){if(t.perm)return PERM_EXP;var k=clients.filter(function(x){return x.akun===t.akun})[0];return addMonths(Math.max(Date.now(),k?k.exp:0),t.months||1)}
 /* Approve pesanan: aktifkan/perpanjang sewa sesuai paket + fee sponsor masuk otomatis ke dompet sponsor */
 function approveOrder(t){
-  var k=clients.filter(function(x){return x.akun===t.akun})[0],exp=projExp(t),fee=+t.fee||0,p=Promise.resolve();
+  var k=clients.filter(function(x){return x.akun===t.akun})[0];
+  if(k&&k.perm&&!t.perm){msg("m-ord","Akun "+t.akun+" sudah memakai licence permanen, pesanan sewa tidak bisa diproses.",true);return}
+  var exp=projExp(t),fee=+t.fee||0,p=Promise.resolve();
   if(t.spon&&fee&&!t.feePaid)p=db("GET","/idmap/"+t.spon).then(function(su){
     if(!su||su===t.uid)return;
     return db("GET","/walletlog/"+su+"/"+t.id).then(function(x){
       if(x)return;
-      return creditWallet(su,fee,{id:t.id,at:Date.now(),type:"Fee sponsor",amount:fee,note:"sewa EA"+(t.pkg?" \u00b7 "+t.pkg:"")+" \u00b7 akun "+(t.akun||"-"),from:t.uid});
+      return creditWallet(su,fee,{id:t.id,at:Date.now(),type:"Fee sponsor",amount:fee,note:(t.perm?"licence EA permanen":"sewa EA")+(t.pkg?" \u00b7 "+t.pkg:"")+" \u00b7 akun "+(t.akun||"-"),from:t.uid});
     });
   }).then(function(){t.feePaid=true});
   p.then(function(){
-    if(k){k.exp=exp;k.active=true;k.wa=t.wa||k.wa;if(t.spon&&!k.spon)k.spon=t.spon}
-    else{k={akun:t.akun,nama:t.nama,spon:t.spon||"",wa:t.wa||"",uid:t.uid,exp:exp,active:true,ea:true};clients.unshift(k)}
+    if(k){k.exp=exp;k.active=true;if(t.perm)k.perm=true;k.wa=t.wa||k.wa;if(t.spon&&!k.spon)k.spon=t.spon}
+    else{k={akun:t.akun,nama:t.nama,spon:t.spon||"",wa:t.wa||"",uid:t.uid,exp:exp,active:true,ea:true,perm:!!t.perm};clients.unshift(k)}
     t.status="Disetujui";t.exp=exp;save(t);db("PUT","/subs/"+t.uid,true).catch(noop);
     saveC();
     render();renderAdmin();
@@ -781,7 +812,7 @@ $("f-edit").onsubmit=function(e){
   e.preventDefault();var a=$("e-akun").value.trim(),n=$("e-nama").value.trim(),s=$("e-spon").value.trim().toUpperCase(),d=$("e-exp").value,old=editing.akun;
   if(!/^\d{5,}$/.test(a)||!n||!d||(s&&!/^CGC\d{6}$/.test(s))){$("m-edit").textContent="Isi akun (angka), nama, dan tanggal. ID sponsor berformat CGC123456 atau kosong.";return}
   if(a!==old&&clients.some(function(k){return k!==editing&&k.akun===a})){$("m-edit").textContent="No akun trade itu sudah dipakai client lain.";return}
-  editing.bal=Math.max(0,parseFloat($("e-bal").value.replace(",","."))||0);editing.akun=a;editing.nama=n;editing.spon=s;editing.exp=new Date(d+"T23:59:59").getTime();
+  editing.bal=Math.max(0,parseFloat($("e-bal").value.replace(",","."))||0);editing.akun=a;editing.nama=n;editing.spon=s;if(!editing.perm)editing.exp=new Date(d+"T23:59:59").getTime();
   if(a!==old){db("DELETE","/CONTROL/CLIENTS/"+old).catch(noop);db("DELETE","/META/"+old).catch(noop)}
   saveC();$("dlg").close();renderAdmin();
 };
