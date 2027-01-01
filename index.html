@@ -310,25 +310,7 @@ a.btn{text-decoration:none}
       </form>
     </section>
 
-    <section class="content pg" id="pg-mm" hidden>
-      <h2>Money management</h2>
-      <p>Cara mengatur risiko dalam menggunakan EA KERAMAT.</p>
-      <div class="card terms" style="max-width:none">
-        <p>Untuk meminimalisir kerugian dalam menjalankan aktivitas trading menggunakan EA KERAMAT ini, kami selaku tim development memberikan gambaran money management sebagai berikut:</p>
-        <ol>
-          <li><b>Hitung risiko per hari.</b> Tentukan dulu risiko per trade yang siap Anda tanggung per hari, caranya total balance dibagi 22 hari.</li>
-          <li><b>Pecah risiko per hari ke beberapa pair.</b> Setelah angka risiko per hari diketahui, bagi lagi risiko tersebut ke minimal 2 pair yang punya korelasi positif 75-85%.
-            <ul>
-              <li>Komoditi: XAUUSD dan XAGUSD</li>
-              <li>Forex (minimal 4 pair): USDJPY, GBPJPY, CHFJPY, EURJPY, CADJPY, AUDJPY</li>
-            </ul>
-          </li>
-        </ol>
-        <div class="note">Contoh: balance 500 USD dibagi 22 hari = sekitar 22,7 USD risiko per hari. Jika dibagi ke 4 pair forex, risiko per pair sekitar 5,7 USD.</div>
-      </div>
-    </section>
-
-    <section class="content pg" id="pg-wallet" hidden>
+<section class="content pg" id="pg-wallet" hidden>
       <h2>Dompet digital</h2>
       <p>Tempat menampung fee sponsor Anda. Bagikan ID sponsor Anda ke calon penyewa.</p>
       <div class="grid" style="margin-bottom:18px">
@@ -488,7 +470,7 @@ $("rp-go").onclick=function(){
 };
 /* Sidebar: bab + sub bab */
 var chev='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
-var cm='<button type="button" class="item" data-pg="dash">Dasbor</button><button type="button" class="item" data-pg="wallet">Dompet digital</button><div class="grp open"><button type="button" aria-expanded="true"><span>Sewa alat</span>'+chev+'</button><div class="subs"><button type="button" class="item" data-pg="sewa">Sewa EA &amp; Indikator</button><button type="button" class="item" data-pg="perm">Beli licence EA Permanen</button><button type="button" class="item" data-pg="mm">Money management</button></div></div><button type="button" class="item" data-pg="status">Status pesanan</button><button type="button" class="item" data-pg="hist">History transaksi</button><button type="button" class="item" data-pg="ea">Download EA &amp; Indikator</button><button type="button" class="item" data-pg="wa">Chat admin</button><div style="height:10px"></div>';
+var cm='<button type="button" class="item" data-pg="dash">Dasbor</button><button type="button" class="item" data-pg="wallet">Dompet digital</button><div class="grp open"><button type="button" aria-expanded="true"><span>Sewa alat</span>'+chev+'</button><div class="subs"><button type="button" class="item" data-pg="sewa">Sewa EA &amp; Indikator</button><button type="button" class="item" data-pg="perm">Beli licence EA Permanen</button></div></div><button type="button" class="item" data-pg="status">Status pesanan</button><button type="button" class="item" data-pg="hist">History transaksi</button><button type="button" class="item" data-pg="ea">Download EA &amp; Indikator</button><button type="button" class="item" data-pg="wa">Chat admin</button><div style="height:10px"></div>';
 var am='<button type="button" class="item" data-pg="order">Notifikasi pesanan</button><button type="button" class="item" data-pg="wd">Penarikan dompet</button><button type="button" class="item" data-pg="ctrl">Control EA</button><button type="button" class="item" data-pg="upea">Unggah EA &amp; Indikator</button>';
 $("nav").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
